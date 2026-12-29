@@ -1,0 +1,1830 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Portfolio - Nguyễn Mai Chi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #f5f2ff;
+      --cloud-1: rgba(164, 232, 224, 0.58);
+      --cloud-2: rgba(203, 185, 248, 0.62);
+      --cloud-3: rgba(252, 193, 219, 0.56);
+      --cloud-4: rgba(173, 212, 252, 0.52);
+      --sidebar-bg: rgba(235, 231, 250, 0.88);
+      --card: rgba(255, 255, 255, 0.94);
+      --ink: #2b2340;
+      --muted: #645b7c;
+      --border: rgba(139, 120, 196, 0.28);
+      --accent: #6c56b3;
+      --accent-soft: #eee8ff;
+      --rose: #cf5e91;
+      --rose-soft: #fdebf3;
+      --mint: #1f7a6a;
+      --mint-soft: #e3f6f1;
+      --amber: #9b6511;
+      --amber-soft: #fff3d6;
+      --shadow: 0 18px 46px rgba(64, 48, 108, 0.12);
+    }
+
+    body.theme-cream {
+      --bg-base: #fdf8f3;
+      --cloud-1: rgba(255, 226, 196, 0.65);
+      --cloud-2: rgba(232, 216, 250, 0.62);
+      --cloud-3: rgba(252, 204, 218, 0.52);
+      --cloud-4: rgba(213, 241, 232, 0.55);
+      --sidebar-bg: rgba(248, 239, 246, 0.92);
+      --accent: #8b4d7c;
+      --accent-soft: #f7eaf4;
+      --shadow: 0 18px 46px rgba(96, 62, 82, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; min-height: 100%; }
+
+    body {
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 8% 14%, var(--cloud-1), transparent 44%),
+        radial-gradient(circle at 90% 16%, var(--cloud-2), transparent 46%),
+        radial-gradient(circle at 18% 88%, var(--cloud-3), transparent 48%),
+        radial-gradient(circle at 84% 86%, var(--cloud-4), transparent 46%);
+      background-attachment: fixed;
+      line-height: 1.68;
+      overflow-x: hidden;
+    }
+
+    .sparkles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(2px 2px at 14% 28%, rgba(255,255,255,0.9), transparent),
+        radial-gradient(2.5px 2.5px at 78% 22%, rgba(255,255,255,0.85), transparent),
+        radial-gradient(2px 2px at 36% 74%, rgba(255,255,255,0.8), transparent),
+        radial-gradient(3px 3px at 88% 66%, rgba(255,255,255,0.85), transparent),
+        radial-gradient(2px 2px at 54% 42%, rgba(255,255,255,0.7), transparent);
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 18px;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "Fraunces", serif;
+      font-weight: 700;
+      font-style: italic;
+      cursor: pointer;
+    }
+    .emblems { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .emblem {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--mint-soft);
+      color: var(--mint);
+      border: 1px solid rgba(31, 122, 106, 0.25);
+    }
+    .emblem.ulis {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(108, 86, 179, 0.25);
+    }
+    .topbar-right { text-align: right; line-height: 1.25; font-size: 12px; font-weight: 600; }
+    .topbar-right span { display: block; color: var(--muted); font-size: 11px; }
+
+    .cover-wrap {
+      position: relative;
+      z-index: 1;
+      min-height: calc(100vh - 52px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px;
+    }
+    .cover-card {
+      width: 100%;
+      max-width: 610px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      border-radius: 30px;
+      padding: 38px 30px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(84, 62, 138, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .cover-greet { font-style: italic; font-size: 12.5px; color: var(--muted); margin-bottom: 10px; }
+    .cover-org { font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--mint); }
+    .cover-emblems { display: flex; justify-content: center; gap: 10px; margin: 14px 0 10px; flex-wrap: wrap; }
+    .cover-title { font-family: "Fraunces", serif; font-style: italic; font-size: clamp(34px, 6vw, 52px); margin: 4px 0; line-height: 1.1; }
+    .cover-sub { font-style: italic; color: var(--muted); font-size: 14.5px; margin: 0 0 22px; }
+    .cover-box {
+      text-align: left;
+      background: rgba(247, 244, 255, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 15px 18px;
+      font-size: 13.5px;
+      display: grid;
+      gap: 6px;
+      margin-bottom: 22px;
+    }
+    .btn-open {
+      width: 100%;
+      border: 0;
+      border-radius: 16px;
+      padding: 14px 20px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--accent), var(--rose));
+      box-shadow: 0 12px 28px rgba(108, 86, 179, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .btn-open:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(108, 86, 179, 0.36);
+      filter: brightness(1.04);
+    }
+
+    .book-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 20px 16px 76px;
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 940px) { .book-wrap { grid-template-columns: 1fr; } }
+
+    .sidebar {
+      position: sticky;
+      top: 70px;
+      background: rgba(235, 231, 250, 0.82);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: 26px;
+      padding: 18px;
+      box-shadow: 0 16px 40px rgba(64, 48, 108, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+    @media (max-width: 940px) { .sidebar { position: static; } }
+    .sidebar-head { text-align: center; font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 10px; }
+    .portrait-frame {
+      width: 128px;
+      height: 152px;
+      margin: 0 auto 10px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 3px solid rgba(255, 255, 255, 0.92);
+      background: linear-gradient(135deg, var(--accent-soft), var(--rose-soft));
+      box-shadow: 0 10px 24px rgba(84, 62, 138, 0.14);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .portrait-ph {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      text-align: center;
+      padding: 8px;
+    }
+    .student-meta {
+      text-align: center;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed rgba(126, 118, 190, 0.35);
+      margin-bottom: 6px;
+    }
+    .student-name {
+      margin: 4px 0 2px;
+      font-family: "Fraunces", serif;
+      font-style: italic;
+      font-size: 17px;
+      color: #3d3f7a;
+    }
+    .student-mssv {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .meta-lines {
+      text-align: left;
+      font-size: 11px;
+      color: var(--muted);
+      display: grid;
+      gap: 2px;
+      line-height: 1.45;
+    }
+    .toc-label { text-align: center; font-family: "Fraunces", serif; font-style: italic; font-size: 13px; font-weight: 600; color: #5b5e9a; margin: 10px 0 6px; letter-spacing: 0.02em; }
+    .toc-heading { font-family: "Fraunces", serif; font-style: italic; font-size: 14px; font-weight: 700; color: #3d3f7a; margin: 8px 6px 4px; }
+    .toc-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      text-align: left;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #3d3f7a;
+      font-family: "Fraunces", serif;
+      font-style: italic;
+      font-size: 11.5px;
+      line-height: 1.35;
+      padding: 5px 8px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .toc-item:hover { background: rgba(255, 255, 255, 0.72); }
+    .toc-item.active {
+      background: rgba(255, 255, 255, 0.92);
+      color: #3d3f7a;
+      font-weight: 700;
+      border-color: rgba(139, 120, 196, 0.35);
+      box-shadow: 0 5px 14px rgba(108, 86, 179, 0.12);
+    }
+    .toc-item.toc-main { font-size: 13.5px; font-weight: 700; padding: 6px 12px; }
+    .toc-item.toc-sub { font-size: 12px; padding-left: 24px; }
+    .toc-timeline { position: relative; padding: 2px 0 2px 24px; display: grid; gap: 2px; }
+    .toc-svg-line { position: absolute; left: 4px; top: 0; width: 20px; height: 100%; pointer-events: none; z-index: 0; }
+    .toc-item.toc-step { position: relative; z-index: 1; padding: 5px 6px 5px 4px; align-items: flex-start; gap: 6px; }
+    .toc-dot {
+      position: absolute;
+      left: -17px;
+      top: 9px;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1.8px solid rgba(126, 118, 190, 0.55);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .toc-dot.odd { left: -21px; }
+    .toc-dot.even { left: -11px; }
+    .toc-item.active .toc-dot { background: var(--accent); border-color: #fff; box-shadow: 0 0 0 3px rgba(108, 86, 179, 0.22); transform: scale(1.15); }
+    .toc-num { font-style: italic; font-weight: 600; color: #7e78b8; min-width: 16px; font-size: 11px; margin-top: 1px; }
+    .done-pill {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--mint-soft);
+      color: var(--mint);
+      border: 1px solid rgba(31, 122, 106, 0.25);
+    }
+
+    .sheet {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 26px;
+      padding: 26px 28px;
+      box-shadow: 0 18px 46px rgba(64, 48, 108, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      min-width: 0;
+    }
+    @media (max-width: 680px) { .sheet { padding: 18px 16px; border-radius: 20px; } }
+    .sheet-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .kicker {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--rose);
+      letter-spacing: 0.03em;
+      margin-bottom: 4px;
+    }
+    .sheet-title {
+      margin: 0;
+      font-family: "Fraunces", serif;
+      font-style: italic;
+      font-size: clamp(24px, 3vw, 32px);
+      line-height: 1.18;
+      color: #3d3f7a;
+    }
+    .stamp {
+      width: 68px;
+      height: 68px;
+      flex-shrink: 0;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, #8b7ee8, #6366f1);
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      padding: 6px;
+      line-height: 1.2;
+      box-shadow: 0 8px 18px rgba(91, 69, 158, 0.28);
+    }
+    .mini-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mini-btn:hover { background: var(--accent-soft); color: var(--accent); }
+    .confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 55;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid rgba(139, 120, 196, 0.28);
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 18px rgba(84, 62, 138, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      min-width: 0;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(139, 120, 196, 0.22);
+      border-radius: 20px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(84, 62, 138, 0.06);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover {
+      box-shadow: 0 12px 30px rgba(84, 62, 138, 0.09);
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-family: "Fraunces", serif;
+      font-style: italic;
+      font-size: 17px;
+      color: var(--accent);
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 820px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 680px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .finder-mock {
+      background: linear-gradient(180deg, #faf8ff 0%, #ffffff 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(108, 86, 179, 0.08);
+    }
+    .finder-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 14px;
+      background: linear-gradient(90deg, var(--accent-soft), var(--rose-soft));
+      border-bottom: 1px solid var(--border);
+    }
+    .finder-dots { display: flex; gap: 6px; }
+    .finder-dots span { width: 10px; height: 10px; border-radius: 999px; display: block; }
+    .finder-dots span:nth-child(1) { background: #ff8fa3; }
+    .finder-dots span:nth-child(2) { background: #ffd166; }
+    .finder-dots span:nth-child(3) { background: #6ee7b7; }
+    .finder-path {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.78);
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(139, 120, 196, 0.2);
+    }
+    .finder-body { padding: 14px 16px; display: grid; gap: 8px; font-size: 13px; }
+    .f-node {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 7px 11px;
+      border-radius: 12px;
+      background: #fff;
+      border: 1px solid rgba(139, 120, 196, 0.16);
+    }
+    .f-node.folder {
+      background: #f6f3ff;
+      border-color: rgba(108, 86, 179, 0.22);
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .f-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .f-indent-1 { margin-left: 18px; padding-left: 12px; border-left: 2px dashed rgba(139, 120, 196, 0.35); display: grid; gap: 8px; }
+    .f-indent-2 { margin-left: 18px; padding-left: 12px; border-left: 2px dashed rgba(207, 94, 145, 0.35); display: grid; gap: 8px; }
+    .f-badge { font-size: 10.5px; font-weight: 700; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+    .f-badge.restored { background: var(--rose-soft); color: var(--rose); }
+    .f-badge.copied { background: var(--mint-soft); color: var(--mint); }
+    .f-badge.moved { background: var(--amber-soft); color: var(--amber); }
+    .finder-foot {
+      padding: 8px 14px;
+      font-size: 11px;
+      color: var(--muted);
+      background: #faf8ff;
+      border-top: 1px solid rgba(139, 120, 196, 0.16);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .step-nums { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .step-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .step-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 16px; background: #fff; margin-bottom: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 600px; }
+    th, td { padding: 9px 11px; border-bottom: 1px solid rgba(139, 120, 196, 0.16); text-align: left; vertical-align: top; }
+    th { background: var(--accent-soft); font-weight: 700; }
+
+    .prompt-quote {
+      background: #faf8ff;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    details.acc {
+      background: linear-gradient(180deg, #ffffff 0%, #fcfaff 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 11px 15px;
+      margin-bottom: 9px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    details.acc[open] { border-color: rgba(108, 86, 179, 0.45); box-shadow: 0 8px 20px rgba(108, 86, 179, 0.07); }
+    details.acc > summary { cursor: pointer; font-weight: 700; font-size: 13px; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    details.acc > summary::-webkit-details-marker { display: none; }
+    details.acc > summary::after {
+      content: "+";
+      font-size: 15px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    details.acc[open] > summary::after { content: "-"; background: var(--rose-soft); color: var(--rose); }
+    details.acc[open] > summary { color: var(--accent); margin-bottom: 8px; }
+
+    .chip-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
+    .chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .ev-box { border: 1.5px dashed rgba(207, 94, 145, 0.55); background: #fff9fc; border-radius: 14px; padding: 10px 12px; margin-top: 8px; }
+    .ev-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 11.5px; font-weight: 700; color: var(--rose); margin-bottom: 6px; }
+    .ev-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; align-items: start; }
+    .ev-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 6px; font-size: 10.5px; overflow: hidden; max-width: 100%; }
+    .ev-card img { width: 100%; max-width: 100%; height: 110px; object-fit: cover; border-radius: 6px; display: block; margin-bottom: 4px; cursor: zoom-in; }
+    .ev-meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .ev-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); flex: 1; }
+    .ev-del { border: 0; background: var(--rose-soft); color: var(--rose); border-radius: 6px; padding: 2px 6px; font-size: 10px; font-weight: 700; cursor: pointer; flex-shrink: 0; }
+    .ev-del:hover { background: var(--rose); color: #fff; }
+    .kpi { background: var(--accent-soft); border: 1px solid var(--border); border-radius: 18px; padding: 14px; text-align: center; }
+    .kpi .num { font-family: "Fraunces", serif; font-size: 28px; font-weight: 700; color: var(--accent); line-height: 1.1; }
+    .kpi .lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    .bar-row { margin-bottom: 10px; }
+    .bar-top { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 600; margin-bottom: 4px; }
+    .bar-track { height: 9px; border-radius: 999px; background: var(--accent-soft); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--rose)); }
+
+    .radar-wrap { display: flex; justify-content: center; align-items: center; padding: 6px 0 2px; }
+    .radar-svg { width: 100%; max-width: 310px; height: auto; overflow: visible; }
+    .radar-label { font-size: 10.5px; font-weight: 600; fill: var(--ink); }
+    .tool-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .tool-tag {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(108, 86, 179, 0.2);
+    }
+
+    .note-strip { display: flex; flex-wrap: wrap; gap: 7px; margin: 8px 0 10px; }
+    .note-pill {
+      border: 1px solid var(--border);
+      background: #faf8ff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .note-pill.active { background: linear-gradient(135deg, var(--accent), var(--rose)); color: #fff; border-color: transparent; }
+    .spotlight-box {
+      background: linear-gradient(135deg, #fbf9ff 0%, #fff6fa 100%);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--rose);
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-size: 12.5px;
+      margin-bottom: 10px;
+    }
+
+    .pager { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px dashed var(--border); padding-top: 14px; }
+    .pager-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pager-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .sheet-footer { text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 8px; }
+
+    .sheet-tools {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding: 8px 12px;
+      border-radius: 14px;
+      background: rgba(247, 244, 255, 0.85);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+    }
+    .progress-wrap { flex: 1; min-width: 150px; display: flex; align-items: center; gap: 8px; }
+    .progress-track { flex: 1; height: 6px; border-radius: 999px; background: rgba(108, 86, 179, 0.14); overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--rose)); transition: width 0.25s ease; }
+    .tool-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+
+    .ev-badge-count {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--mint-soft);
+      color: var(--mint);
+      font-weight: 700;
+    }
+
+    .fab-group { position: fixed; right: 18px; bottom: 18px; z-index: 45; display: flex; flex-direction: column; gap: 8px; }
+    .fab { border: 1px solid var(--border); border-radius: 999px; padding: 10px 14px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; box-shadow: 0 10px 22px rgba(64, 48, 108, 0.16); }
+    .fab.pdf { background: #bfe8f2; color: #194b5e; }
+    .fab.theme { background: var(--accent); color: #fff; width: 44px; height: 44px; padding: 0; align-self: flex-end; }
+
+    .modal-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(29, 22, 48, 0.55); display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .modal-card { width: 100%; max-width: 420px; background: #fff; border-radius: 22px; padding: 20px; box-shadow: var(--shadow); }
+    .lightbox-card { max-width: 860px; }
+    .lightbox-img { width: 100%; max-height: 75vh; object-fit: contain; border-radius: 14px; background: #f7f5ff; display: block; }
+    .crop-stage { width: 240px; height: 240px; margin: 12px auto; border-radius: 999px; overflow: hidden; border: 2px solid var(--border); background: #f5f2ff; position: relative; cursor: grab; }
+    .crop-stage img { position: absolute; top: 0; left: 0; transform-origin: top left; user-select: none; pointer-events: none; }
+
+    .hidden { display: none !important; }
+
+    @media print {
+      body { background: #fff !important; background-image: none !important; }
+      .sparkles, .topbar, .sidebar, .sheet-tools, .pager, .fab-group, .portrait-actions, .ev-del { display: none !important; }
+      .book-wrap { display: block !important; max-width: 100% !important; padding: 0 !important; }
+      .sheet { box-shadow: none !important; border: 0 !important; padding: 0 !important; }
+      details.acc { break-inside: avoid; }
+      table { min-width: 0 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sparkles"></div>
+
+  <header class="topbar">
+    <div class="topbar-left" onclick="goCover()" title="Về trang bìa">
+      <span>Digital Portfolio</span>
+    </div>
+    <div class="emblems">
+      <span class="emblem">VNU - ĐHQGHN</span>
+      <span class="emblem ulis">ULIS - VNU1001 7</span>
+    </div>
+    <div class="topbar-right">
+      Nguyễn Mai Chi
+      <span>MSSV 26042482</span>
+    </div>
+  </header>
+
+  <main id="coverView" class="cover-wrap">
+    <section class="cover-card">
+      <div class="cover-greet">Chào mừng bạn ghé thăm hồ sơ năng lực số</div>
+      <div class="cover-org">Đại học Quốc gia Hà Nội<br />Trường Đại học Ngoại ngữ (ULIS)</div>
+      <div class="cover-emblems">
+        <span class="emblem">ĐHQGHN</span>
+        <span class="emblem ulis">ULIS - Tâm lý học giáo dục</span>
+      </div>
+      <h1 class="cover-title">Digital Portfolio</h1>
+      <p class="cover-sub">Nhập môn Công nghệ số và Trí tuệ Nhân tạo</p>
+
+      <div class="cover-box">
+        <div><strong>Sinh viên:</strong> Nguyễn Mai Chi · <strong>MSSV:</strong> 26042482</div>
+        <div><strong>Lớp học phần:</strong> VNU1001 7</div>
+        <div><strong>Chuyên ngành:</strong> Tâm lý học giáo dục</div>
+        <div><strong>Đơn vị:</strong> Trường Đại học Ngoại ngữ, ĐHQGHN</div>
+      </div>
+
+      <button type="button" class="btn-open" onclick="openBook(0)">Lật mở Portfolio -&gt;</button>
+    </section>
+  </main>
+
+  <div id="bookView" class="book-wrap hidden">
+    <aside class="sidebar">
+      <div class="sidebar-head">Bài tập dự án cá nhân</div>
+      <div class="portrait-frame" style="cursor:default;" title="Ảnh chân dung Nguyễn Mai Chi">
+        <div id="avatarPh" class="portrait-ph">Ảnh chân dung</div>
+        <img id="avatarImg" class="hidden" alt="Ảnh chân dung Nguyễn Mai Chi" />
+      </div>
+      <input id="avatarInput" type="file" accept="image/*" class="hidden" />
+
+      <div class="student-meta">
+        <h2 class="student-name">Nguyễn Mai Chi</h2>
+        <div class="student-mssv">MSSV 26042482</div>
+        <div class="meta-lines">
+          <div><strong>Chuyên ngành:</strong> Tâm lý học giáo dục</div>
+          <div><strong>Đơn vị:</strong> ĐH Ngoại ngữ - ĐHQGHN</div>
+          <div><strong>Học phần:</strong> VNU1001</div>
+          <div><strong>Lớp:</strong> VNU1001 7</div>
+        </div>
+      </div>
+
+      <div class="toc-label">✦ Mục lục ✦</div>
+      <nav id="tocNav"></nav>
+      <div id="donePill" class="done-pill hidden">Đã xem hết Portfolio</div>
+    </aside>
+
+    <section class="sheet">
+      <div>
+        <div class="sheet-top">
+          <div>
+            <div id="pageKicker" class="kicker">Trang giới thiệu</div>
+            <h2 id="pageTitle" class="sheet-title">Lời mở đầu</h2>
+          </div>
+          <div class="stamp" id="pageStamp">Lời<br />mở đầu</div>
+        </div>
+        <div class="sheet-tools">
+          <div class="progress-wrap">
+            <span style="font-weight:700;color:var(--accent);">Hành trình</span>
+            <div class="progress-track"><div id="journeyFill" class="progress-fill" style="width:11%"></div></div>
+            <span id="journeyText" style="color:var(--muted);font-weight:600;">1/9</span>
+          </div>
+          <div class="tool-actions" data-no-print="true">
+            <span id="saveStatus" class="hidden">Đã tự lưu trình duyệt</span>
+            <button type="button" class="mini-btn" onclick="setAllAccordions(true)">Mở tất cả</button>
+            <button type="button" class="mini-btn" onclick="setAllAccordions(false)">Thu gọn</button>
+          </div>
+        </div>
+        <div id="pageBody"></div>
+      </div>
+
+      <div>
+        <div class="pager">
+          <button id="btnPrev" type="button" class="pager-btn" onclick="stepPage(-1)">&lt; Trang trước</button>
+          <div id="pageIndicator" style="font-size:13px;font-weight:700;color:var(--muted);">Trang 1 / 9</div>
+          <button id="btnNext" type="button" class="pager-btn" onclick="stepPage(1)">Trang sau &gt;</button>
+        </div>
+        <div class="sheet-footer">Nguyễn Mai Chi · 26042482@vnu.edu.vn · VNU1001 7 (ULIS - ĐHQGHN)</div>
+      </div>
+    </section>
+  </div>
+
+  <div class="fab-group">
+    <button type="button" class="fab pdf" onclick="window.print()">PDF</button>
+    <button type="button" class="fab theme" onclick="toggleTheme()" title="Đổi giao diện mây pastel / kem ấm">*</button>
+  </div>
+
+  <div id="cropModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 style="margin:0 0 6px;font-family:'Fraunces',serif;font-style:italic;">Cắt &amp; Zoom ảnh chân dung</h3>
+      <p style="margin:0;font-size:12px;color:var(--muted);">Kéo ảnh để căn khung, dùng thanh trượt để phóng to/thu nhỏ.</p>
+      <div id="cropStage" class="crop-stage">
+        <img id="cropPreview" alt="Xem trước cắt ảnh" />
+      </div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:12px;margin-bottom:12px;">
+        <span>Zoom</span>
+        <input id="cropScale" type="range" min="1" max="2.4" step="0.05" value="1.15" style="flex:1;" />
+      </label>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button type="button" class="pager-btn" onclick="closeCropModal()">Hủy</button>
+        <button type="button" class="pager-btn" style="background:var(--accent);color:#fff;border-color:var(--accent);" onclick="applyCrop()">Lưu ảnh</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="lightboxModal" class="modal-backdrop hidden" onclick="closeLightbox()">
+    <div class="modal-card lightbox-card" onclick="event.stopPropagation()">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
+        <div id="lightboxTitle" style="font-weight:700;font-size:13px;color:var(--accent);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Ảnh minh chứng</div>
+        <button type="button" class="mini-btn" onclick="closeLightbox()">Đóng</button>
+      </div>
+      <img id="lightboxImg" class="lightbox-img" alt="Xem ảnh minh chứng phóng to" />
+    </div>
+  </div>
+
+  <canvas id="confettiCanvas" class="confetti-canvas"></canvas>
+
+  <script>
+    const PAGES = [
+      { id: "p1", toc: "Lời mở đầu", kicker: "Trang giới thiệu", title: "Lời mở đầu", stamp: "Lời\nmở đầu" },
+      { id: "p2", toc: "Thao tác cơ bản với tệp tin và thư mục", kicker: "Bài thực hành 01", title: "Thao tác cơ bản với tệp tin và thư mục", stamp: "File &\nFolder" },
+      { id: "p3", toc: "Tìm kiếm và đánh giá thông tin học thuật", kicker: "Bài thực hành 02", title: "Tìm kiếm và đánh giá thông tin học thuật", stamp: "Nguồn\ntin cậy" },
+      { id: "p4", toc: "Thiết kế và thử nghiệm Prompt hiệu quả", kicker: "Bài thực hành 03", title: "Thiết kế và thử nghiệm Prompt hiệu quả", stamp: "Prompt\nLab" },
+      { id: "p5", toc: "Xây dựng và quản lý hiện diện trực tuyến", kicker: "Bài thực hành 04", title: "Xây dựng và quản lý hiện diện trực tuyến", stamp: "Digital\nPresence" },
+      { id: "p6", toc: "Sử dụng AI tạo sinh sáng tạo nội dung số", kicker: "Bài thực hành 05", title: "Sử dụng AI tạo sinh sáng tạo nội dung số", stamp: "Gen AI\nMedia" },
+      { id: "p7", toc: "Sử dụng AI có trách nhiệm trong học tập", kicker: "Bài thực hành 06", title: "Sử dụng AI có trách nhiệm trong học tập và nghiên cứu", stamp: "Liêm chính\nhọc thuật" },
+      { id: "p8", toc: "Tổng quan", kicker: "Tổng quan bài tập", title: "Kỹ năng phát triển qua các bài tập", stamp: "Tổng\nquan" },
+      { id: "p9", toc: "Lời kết", kicker: "Trang tổng kết", title: "Lời kết", stamp: "Lời\nkết" }
+    ];
+
+    const STEPS_12 = [
+      { title: "Mở File Explorer", desc: "Nhấn tổ hợp phím Windows + E hoặc nhấp vào biểu tượng thư mục màu vàng trên thanh tác vụ." },
+      { title: "Truy cập ổ đĩa/thư mục", desc: "Ở cột bên trái, nhấp vào This PC, sau đó nhấp đúp vào ổ đĩa không phải ổ hệ thống (D: hoặc E:) hoặc vào thư mục Documents." },
+      { title: "Tạo thư mục mới", desc: "Nhấp chuột phải -> New -> Folder, đặt tên ThucHanh_hotensinhvien (ví dụ: ThucHanh_NguyenMaiChi) rồi nhấn Enter." },
+      { title: "Vào thư mục vừa tạo", desc: "Nhấp đúp vào thư mục ThucHanh_NguyenMaiChi để làm việc bên trong." },
+      { title: "Tạo tệp tin văn bản", desc: "Nhấp chuột phải -> New -> Text Document, đặt tên GhiChu.txt và nhấn Enter." },
+      { title: "Đổi tên tệp tin", desc: "Nhấp chuột phải vào GhiChu.txt -> Rename -> đổi thành GhiChuQuanTrong.txt, nhấn Enter." },
+      { title: "Tạo thư mục con", desc: "Trong ThucHanh_NguyenMaiChi, nhấp chuột phải -> New -> Folder, đặt tên TaiLieu." },
+      { title: "Sao chép tệp tin (Copy & Paste)", desc: "Copy GhiChuQuanTrong.txt (Ctrl + C), vào TaiLieu và Paste (Ctrl + V) để tạo bản sao lưu." },
+      { title: "Di chuyển tệp tin (Cut & Paste)", desc: "Tạo DiChuyen.txt ở thư mục gốc, Cut (Ctrl + X) và Paste (Ctrl + V) vào TaiLieu; tệp gốc không còn ở vị trí cũ." },
+      { title: "Xóa tệp tin vào Thùng rác", desc: "Trong TaiLieu, xóa GhiChuQuanTrong.txt (Delete) để chuyển vào Recycle Bin." },
+      { title: "Xóa vĩnh viễn", desc: "Chọn DiChuyen.txt, nhấn Shift + Delete và xác nhận xóa vĩnh viễn không qua Thùng rác." },
+      { title: "Khôi phục từ Thùng rác (Restore)", desc: "Mở Recycle Bin, chọn GhiChuQuanTrong.txt đã xóa tạm và nhấn Restore để trả về vị trí ban đầu." }
+    ];
+
+    const SEARCH_KEYWORDS = [
+      "positive psychology in higher education",
+      "academic motivation university students",
+      "mental health well-being undergraduate",
+      "can thiep tam ly hoc tich cuc sinh vien"
+    ];
+
+    const SEARCH_OPERATORS = [
+      { op: '"..." (ngoặc kép)', ex: '"positive psychology" "academic motivation"', note: "Tìm chính xác cụm từ khóa, loại bỏ kết quả rời rạc." },
+      { op: "filetype:pdf", ex: "mental health well-being undergraduate filetype:pdf", note: "Ưu tiên báo cáo và tài liệu toàn văn định dạng PDF." },
+      { op: "site:.edu / .org", ex: "positive psychology higher education site:.edu OR site:.org", note: "Lọc nguồn từ đại học và tổ chức quốc tế uy tín." },
+      { op: "OR", ex: '("academic motivation" OR "academic engagement")', note: "Mở rộng truy vấn bằng thuật ngữ đồng nghĩa/cận nghĩa." },
+      { op: "AND", ex: '"positive psychology" AND "university students"', note: "Kết hợp đồng thời hai khái niệm cốt lõi." }
+    ];
+
+    const EVIDENCE = {
+      p2_step_1: [
+        { name: "Picture1.png", src: "https://i.postimg.cc/c17S95yY/Picture1.png" }
+      ],
+      p2_step_2: [
+        { name: "Picture2.png", src: "https://i.postimg.cc/P5gMMftp/Picture2.png" },
+        { name: "Picture3.png", src: "https://i.postimg.cc/XJ3cT2Gs/Picture3.png" }
+      ],
+      p2_step_3: [
+        { name: "Picture4.jpg", src: "https://i.postimg.cc/brg4zWpM/Picture4.jpg" },
+        { name: "Picture5.jpg", src: "https://i.postimg.cc/jd8Bmp8D/Picture5.jpg" },
+        { name: "Picture6.png", src: "https://i.postimg.cc/BnXR0mkG/Picture6.png" }
+      ],
+      p2_step_4: [
+        { name: "Picture7.png", src: "https://i.postimg.cc/TYhtLp9J/Picture7.png" }
+      ],
+      p2_step_5: [
+        { name: "Picture8.jpg", src: "https://i.postimg.cc/CKC7TDFc/Picture8.jpg" },
+        { name: "Picture9.png", src: "https://i.postimg.cc/wv6V6vM6/Picture9.png" },
+        { name: "Picture10.png", src: "https://i.postimg.cc/cHXc6St8/Picture10.png" }
+      ],
+      p2_step_6: [
+        { name: "Picture11.png", src: "https://i.postimg.cc/SsJC0wQT/Picture11.png" },
+        { name: "Picture12.png", src: "https://i.postimg.cc/rs44sxrr/Picture12.png" }
+      ],
+      p2_step_7: [
+        { name: "Picture16.png", src: "https://i.postimg.cc/h48PD2JL/Picture16.png" },
+        { name: "Picture17.png", src: "https://i.postimg.cc/xT0jcLM1/Picture17.png" }
+      ],
+      p2_step_8: [
+        { name: "Picture13.png", src: "https://i.postimg.cc/B6r8rbVN/Picture13.png" },
+        { name: "Picture14.png", src: "https://i.postimg.cc/YqwG84FR/Picture14.png" },
+        { name: "Picture15.png", src: "https://i.postimg.cc/Wb6Dy260/Picture15.png" }
+      ],
+      p2_step_9: [
+        { name: "Picture18.png", src: "https://i.postimg.cc/VkJ8CgNZ/Picture18.png" },
+        { name: "Picture19.png", src: "https://i.postimg.cc/SK8bZKCZ/Picture19.png" },
+        { name: "Picture20.png", src: "https://i.postimg.cc/mDsfKGSs/Picture20.png" },
+        { name: "Picture21.png", src: "https://i.postimg.cc/LX3Kp0yY/Picture21.png" },
+        { name: "Picture21 (2).png", src: "https://i.postimg.cc/LX3Kp0yY/Picture21.png" }
+      ],
+      p2_step_10: [
+        { name: "Picture23.png", src: "https://i.postimg.cc/QCdPrN9n/Picture23.png" },
+        { name: "Picture24.png", src: "https://i.postimg.cc/mkpnZx7h/Picture24.png" }
+      ],
+      p2_step_11: [
+        { name: "Picture25.png", src: "https://i.postimg.cc/FKbndkjf/Picture25.png" }
+      ],
+      p2_step_12: [
+        { name: "Picture26.png", src: "https://i.postimg.cc/0QcWZgW4/Picture26.png" },
+        { name: "Picture27.png", src: "https://i.postimg.cc/J0FTVNWb/Picture27.png" }
+      ],
+      p4_t1_basic: [
+        { name: "Picture1.png", src: "https://i.postimg.cc/dDMZVH6Z/Picture1.png" }
+      ],
+      p4_t1_mid: [
+        { name: "Picture2.png", src: "https://i.postimg.cc/VkWg2nsp/Picture2.png" }
+      ],
+      p4_t1_adv: [
+        { name: "Anh-chup-man-hinh-2026-12-29-122222.png", src: "https://i.postimg.cc/RVrTFXNb/A-nh-chu-p-ma-n-hi-nh-2026-12-29-122222.png" }
+      ],
+      p4_t2_basic: [
+        { name: "Picture3.png", src: "https://i.postimg.cc/MTMyZQw4/Picture3.png" }
+      ],
+      p4_t2_mid: [
+        { name: "Picture4.png", src: "https://i.postimg.cc/7YygDhWd/Picture4.png" }
+      ],
+      p4_t2_adv: [
+        { name: "Picture5.png", src: "https://i.postimg.cc/YCdg13CL/Picture5.png" }
+      ],
+      p4_t3_basic: [
+        { name: "Picture6.png", src: "https://i.postimg.cc/NGRHNYjk/Picture6.png" }
+      ],
+      p4_t3_mid: [
+        { name: "Picture7.png", src: "https://i.postimg.cc/K8pkK80k/Picture7.png" }
+      ],
+      p4_t3_adv: [
+        { name: "Picture8.png", src: "https://i.postimg.cc/prvpNhLZ/Picture8.png" }
+      ],
+      p5_audit: [
+        { name: "Picture1.png", src: "https://i.postimg.cc/vZ48NLvb/Picture1.png" }
+      ],
+      p5_sites: [
+        { name: "Picture2.png", src: "https://i.postimg.cc/cCDZDrgw/Picture2.png" },
+        { name: "Picture3.png", src: "https://i.postimg.cc/KYn2693Z/Picture3.png" },
+        { name: "Picture4.png", src: "https://i.postimg.cc/qR4T482m/Picture4.png" },
+        { name: "Picture5.png", src: "https://i.postimg.cc/sXmRXvcC/Picture5.png" }
+      ],
+      p6_chatgpt: [
+        { name: "Picture1.jpg", src: "https://i.postimg.cc/28PgCQDY/Picture1.jpg" }
+      ],
+      p6_gemini: [
+        { name: "Picture2.jpg", src: "https://i.postimg.cc/NMfzdb1b/Picture2.jpg" }
+      ],
+      p6_claude: [
+        { name: "Picture3.jpg", src: "https://i.postimg.cc/3NzfJTPQ/Picture3.jpg" }
+      ],
+      p6_dalle: [
+        { name: "Picture4.jpg", src: "https://i.postimg.cc/bN2FVZtq/Picture4.jpg" }
+      ],
+      p6_canva: [
+        { name: "Picture5.png", src: "https://i.postimg.cc/8zQX2TRm/Picture5.png" }
+      ],
+      p7_infographic: [
+        { name: "Picture1.png", src: "https://i.postimg.cc/sXqb17hZ/Picture1.png" }
+      ]
+    };
+    const EVIDENCE_ERR = {};
+    const STORAGE_KEY_EV = "portfolio_evidence_v1";
+    const STORAGE_KEY_AV = "portfolio_avatar_v1";
+    const DEFAULT_AVATAR_URL = "https://i.postimg.cc/FsZhRCTm/1798447779261-420655770898491554-6878747501732303362-a0fd4f7b24343ccde04d658154dfc91e.jpg";
+    let savedAvatarDataUrl = "";
+    let curPage = 0;
+    let curStep = 0;
+    let activeKeyword = SEARCH_KEYWORDS[0];
+    let activeOperatorIdx = 0;
+    let activeDocNoteIdx = 0;
+    let activeEthicsNoteIdx = 0;
+
+    function setSaveStatus(msg, isWarn = false) {
+      const el = document.getElementById("saveStatus");
+      if (!el) return;
+      el.textContent = msg;
+      el.style.color = isWarn ? "var(--amber)" : "var(--mint)";
+    }
+
+    function persistEvidence() {
+      try {
+        localStorage.setItem(STORAGE_KEY_EV, JSON.stringify(EVIDENCE));
+        setSaveStatus("Đã tự lưu trình duyệt");
+      } catch (err) {
+        setSaveStatus("Dung lượng trình duyệt đầy - hãy Xuất backup", true);
+      }
+    }
+
+    function loadPersistedData() {
+      try {
+        const rawEv = localStorage.getItem(STORAGE_KEY_EV);
+        if (rawEv) {
+          const parsed = JSON.parse(rawEv);
+          if (parsed && typeof parsed === "object") Object.assign(EVIDENCE, parsed);
+        }
+        const rawAv = localStorage.getItem(STORAGE_KEY_AV);
+        if (rawAv) {
+          savedAvatarDataUrl = rawAv;
+          rawAvatarUrl = rawAv;
+          setAvatarDisplay(rawAv, 1, 0, 0);
+        } else if (DEFAULT_AVATAR_URL) {
+          savedAvatarDataUrl = DEFAULT_AVATAR_URL;
+          rawAvatarUrl = DEFAULT_AVATAR_URL;
+          setAvatarDisplay(DEFAULT_AVATAR_URL, 1, 0, 0);
+        }
+      } catch (err) {
+        if (DEFAULT_AVATAR_URL) setAvatarDisplay(DEFAULT_AVATAR_URL, 1, 0, 0);
+        setSaveStatus("Không đọc được bộ nhớ lưu sẵn", true);
+      }
+    }
+
+    function compressImageFile(file, maxDim = 1100, quality = 0.8) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const rawSrc = ev.target && ev.target.result ? String(ev.target.result) : "";
+          if (!rawSrc) return reject(new Error("Empty"));
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width || maxDim;
+            let h = img.height || maxDim;
+            if (w > maxDim || h > maxDim) {
+              if (w >= h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+              else { w = Math.round((w * maxDim) / h); h = maxDim; }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            const out = canvas.toDataURL("image/jpeg", quality);
+            resolve({ name: file.name || "evidence.jpg", src: out.length < rawSrc.length ? out : rawSrc });
+          };
+          img.onerror = () => resolve({ name: file.name || "evidence.png", src: rawSrc });
+          img.src = rawSrc;
+        };
+        reader.onerror = () => reject(new Error("Read error"));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    const DOC_SPOTLIGHTS = [
+      { label: "Seligman (2020)", text: "Khung nền tảng của Tâm lý học tích cực: giải thích vì sao yếu tố tích cực bổ trợ cho việc giảm triệu chứng tâm lý, không thay thế điều trị lâm sàng." },
+      { label: "Nguyen & Le (2023)", text: "Bằng chứng thực nghiệm tại Việt Nam: can thiệp tích cực gắn với mức độ tham gia học tập cao hơn ở bậc đại học." },
+      { label: "Sheldon & Ryan (2022)", text: "Lý thuyết Tự quyết (SDT): động lực nội tại bền vững khi người học có tự chủ, năng lực và sự gắn kết." },
+      { label: "WHO (2022) & UNESCO (2023)", text: "Góc nhìn chính sách vĩ mô: sức khỏe tâm trí cần được lồng ghép vào hệ thống giáo dục chứ không chỉ xử lý khi khủng hoảng." }
+    ];
+
+    const SOURCES_12 = [
+      { stt: 1, ref: "Seligman, M. E. P. (2020) Positive Psychology and Interventions in Education.", type: "Sách chuyên khảo", rel: "Rất cao", pro: "Tác giả là nhà sáng lập Tâm lý học tích cực; lý luận hệ thống, nền tảng vững chắc.", con: "Định hướng lý thuyết chung, chưa đi sâu vào bối cảnh văn hóa Đông Á." },
+      { stt: 2, ref: "Nguyen, T. H. & Le, M. V. (2023) Positive psychology interventions and academic engagement among Vietnamese undergraduates.", type: "Bài báo khoa học", rel: "Rất cao", pro: "Có DOI, phản biện kín, nghiên cứu thực nghiệm định lượng trên sinh viên Việt Nam.", con: "Cỡ mẫu tập trung ở khu vực phía Bắc, cần mở rộng quy mô đại diện." },
+      { stt: 3, ref: "Baik, C., Larcombe, W. & Brooker, A. (2021) How universities can enhance student mental wellbeing: The role of positive education.", type: "Bài báo khoa học", rel: "Rất cao", pro: "Có DOI, xuất bản trên tạp chí ISI/Scopus uy tín, khung can thiệp giáo dục toàn diện.", con: "Bối cảnh nghiên cứu tại Úc, đòi hỏi điều chỉnh khi áp dụng vào Việt Nam." },
+      { stt: 4, ref: "Sheldon, K. M. & Ryan, R. M. (2022) Self-determination theory and intrinsic motivation in higher education.", type: "Bài báo khoa học", rel: "Rất cao", pro: "Tác giả hàng đầu về Lý thuyết Tự quyết (SDT), trích dẫn cao, phân tích chuyên sâu.", con: "Mức độ phân tích thiên về tâm lý cá nhân hơn là mô hình can thiệp nhóm." },
+      { stt: 5, ref: "Trần, T. K. C. & Phạm, H. N. (2022) Thực trạng sức khỏe tâm thần và nhu cầu hỗ trợ tâm lý của sinh viên đại học tại Việt Nam.", type: "Bài báo khoa học", rel: "Cao", pro: "Khảo sát thực tế số liệu sinh viên trong nước, giá trị tham chiếu thực tiễn cao.", con: "Nghiên cứu mô tả cắt ngang, chưa đo lường tác động dài hạn." },
+      { stt: 6, ref: "Waters, L. et al. (2021) Positive education and student wellbeing during crises: A systematic review.", type: "Bài báo khoa học", rel: "Rất cao", pro: "Tổng quan hệ thống (systematic review) trên tạp chí uy tín, tính tổng hợp lý luận cao.", con: "Dữ liệu thu thập chủ yếu trong bối cảnh bùng phát dịch bệnh." },
+      { stt: 7, ref: "WHO (2022) World Mental Health Report: Transforming Mental Health for All.", type: "Báo cáo quốc tế", rel: "Cao", pro: "Báo cáo chính thức từ tổ chức đa phương uy tín, số liệu đa quốc gia chuẩn xác.", con: "Số liệu mang tính vĩ mô toàn cầu, không chuyên sâu riêng ngành giáo dục." },
+      { stt: 8, ref: "UNESCO (2023) Promoting Mental Wellbeing and Resilience in Higher Education Systems.", type: "Báo cáo chuyên ngành", rel: "Cao", pro: "Nguồn tổ chức uy tín, cung cấp khuyến nghị chính sách giáo dục đại học cập nhật.", con: "Thiên về định hướng chính sách hơn là bài tập can thiệp cụ thể." },
+      { stt: 9, ref: "OECD (2021) Skills for Social Progress: The Power of Social and Emotional Skills.", type: "Báo cáo quốc tế", rel: "Cao", pro: "Dữ liệu khảo sát diện rộng về kỹ năng cảm xúc và xã hội của người học.", con: "Phạm vi nghiên cứu rộng ở nhiều lứa tuổi, cần lọc riêng cấp đại học." },
+      { stt: 10, ref: "UNICEF Vietnam (2022) Mental Health and Psychosocial Wellbeing of Children and Youth in Vietnam.", type: "Nguồn mở quốc tế", rel: "Cao", pro: "Số liệu thực tế cập nhật về sức khỏe tâm thần của thanh thiếu niên Việt Nam.", con: "Thiên về điều tra thực trạng hơn là đề xuất giải pháp giáo dục." },
+      { stt: 11, ref: "Bát nhã, N. T. (2021) Giáo trình Tâm lý học giáo dục đại học (NXB ĐHQGHN).", type: "Giáo trình / Sách", rel: "Cao", pro: "Được thẩm định bởi Đại học Quốc gia Hà Nội, bám sát khung chương trình đào tạo.", con: "Thiên về lý thuyết giảng dạy kinh điển, ít cập nhật xu hướng mới." },
+      { stt: 12, ref: "APA (2023) Stress in Higher Education: Trends and Interventions.", type: "CSDL / Báo cáo", rel: "Rất cao", pro: "Tổ chức Tâm lý học Hoa Kỳ uy tín, cập nhật xu hướng căng thẳng và can thiệp mới.", con: "Số liệu khảo sát chủ yếu dựa trên bối cảnh sinh viên phương Tây." }
+    ];
+
+    const ETHICS_SPOTLIGHTS = [
+      { label: "QĐ 3354/QĐ-ĐHNN", text: "Áp dụng trực tiếp cho khóa luận tốt nghiệp tại ULIS: dùng đầu ra AI không trích dẫn/khai báo đúng quy cách là vi phạm liêm chính." },
+      { label: "Khảo sát 77,6%", text: "Độ phủ sử dụng AI cao nhưng mức tự tin kiểm soát chỉ 24,4% - khoảng trống lớn nhất nằm ở kỹ năng kiểm chứng." },
+      { label: "USSH (2025) & GMC 2026", text: "Định hướng khung năng lực AI: giữ tư duy phản biện, bảo vệ dữ liệu và phân biệt văn bản đề xuất với quy định hiệu lực." }
+    ];
+
+    const PROMPT_TASKS = [
+      {
+        title: "Tác vụ 1: Tóm tắt tài liệu",
+        goal: "Hệ thống hóa kiến thức trọng tâm của Chương 2: Tư duy phản biện với khoa học tâm lý, không suy diễn ngoài nguồn.",
+        rows: [
+          { level: "Cơ bản", outcome: "Tóm tắt chung chung, đôi khi lược bỏ các khái niệm quan trọng hoặc tự bổ sung ví dụ ngoài tài liệu." },
+          { level: "Cải tiến", outcome: "Bám sát nội dung nguồn hơn nhờ giới hạn số ý chính và yêu cầu không thêm thông tin ngoài văn bản." },
+          { level: "Nâng cao", outcome: "Trình bày thành cấu trúc logic rõ ràng theo từng mục, có đánh dấu từ khóa và đối chiếu sát nguồn gốc." }
+        ],
+        prompts: [
+          { level: "Cơ bản", key: "p4_t1_basic", text: "Hãy tóm tắt nội dung Chương 2: Tư duy phản biện với khoa học tâm lý." },
+          { level: "Cải tiến", key: "p4_t1_mid", text: "Chỉ dựa vào nội dung Chương 2 tôi cung cấp, hãy tóm tắt thành 5 ý chính ngắn gọn dưới dạng gạch đầu dòng và không bổ sung thông tin ngoài nguồn." },
+          { level: "Nâng cao", key: "p4_t1_adv", text: "Đóng vai trợ giảng môn Tâm lý học đại cương. Hãy đọc kỹ tài liệu Chương 2 và tóm tắt theo 3 bước: (1) Vấn đề cốt lõi, (2) Các khái niệm/lập luận chính kèm định nghĩa gốc, (3) Bảng đối chiếu nhanh. Tuyệt đối chỉ sử dụng thông tin trong tài liệu." }
+        ]
+      },
+      {
+        title: "Tác vụ 2: Giải thích khái niệm",
+        goal: "Làm rõ khái niệm, đặc điểm, mối liên hệ và biết cách vận dụng qua ví dụ gần gũi với sinh viên.",
+        rows: [
+          { level: "Cơ bản", outcome: "Giải thích mang tính định nghĩa sách giáo khoa, khá trừu tượng và ít ví dụ minh họa." },
+          { level: "Cải tiến", outcome: "Dễ hiểu hơn nhờ xác định rõ đối tượng đọc là sinh viên năm nhất và yêu cầu thêm ví dụ thực tế." },
+          { level: "Nâng cao", outcome: "Phân tích sâu qua so sánh, chỉ ra nhầm lẫn phổ biến và gắn ví dụ học tập cụ thể, dễ nhớ." }
+        ],
+        prompts: [
+          { level: "Cơ bản", key: "p4_t2_basic", text: "Giải thích khái niệm thiên kiến xác nhận (confirmation bias) trong khoa học tâm lý." },
+          { level: "Cải tiến", key: "p4_t2_mid", text: "Giải thích thiên kiến xác nhận cho sinh viên năm nhất ngành Tâm lý học giáo dục theo ngôn ngữ dễ hiểu, kèm 2 ví dụ trong đời sống học đường." },
+          { level: "Nâng cao", key: "p4_t2_adv", text: "Đóng vai giảng viên hướng dẫn tư duy phản biện. Hãy giải thích thiên kiến xác nhận theo cấu trúc: Định nghĩa ngắn gọn -> Vì sao sinh viên dễ mắc phải -> So sánh với tư duy khoa học -> 1 tình huống thực tế và cách khắc phục." }
+        ]
+      },
+      {
+        title: "Tác vụ 3: Tạo câu hỏi ôn tập",
+        goal: "Củng cố kiến thức bằng bộ câu hỏi nhiều mức độ tư duy, kèm đáp án và giải thích chi tiết.",
+        rows: [
+          { level: "Cơ bản", outcome: "Câu hỏi chủ yếu ở mức nhận biết, lặp lại câu chữ trong bài và chưa có giải thích đáp án." },
+          { level: "Cải tiến", outcome: "Xác định rõ số lượng câu hỏi, định dạng trắc nghiệm và yêu cầu cung cấp đáp án đúng." },
+          { level: "Nâng cao", outcome: "Phân hóa theo mức độ (nhớ - hiểu - vận dụng), bám sát nguồn và có giải thích vì sao các phương án nhiễu chưa đúng." }
+        ],
+        prompts: [
+          { level: "Cơ bản", key: "p4_t3_basic", text: "Tạo câu hỏi ôn tập cho Chương 2: Tư duy phản biện với khoa học tâm lý." },
+          { level: "Cải tiến", key: "p4_t3_mid", text: "Dựa vào Chương 2, hãy tạo 5 câu hỏi trắc nghiệm 4 lựa chọn để ôn tập và ghi rõ đáp án đúng ở cuối." },
+          { level: "Nâng cao", key: "p4_t3_adv", text: "Dựa vào tài liệu Chương 2, hãy thiết kế 6 câu hỏi trắc nghiệm phân bổ theo 3 mức độ: 2 câu Nhận biết, 2 câu Thông hiểu, 2 câu Vận dụng tình huống. Với mỗi câu, trình bày đáp án đúng và giải thích ngắn gọn lý do đúng/sai dựa trên tài liệu." }
+        ]
+      }
+    ];
+
+    function goCover() {
+      document.getElementById("bookView").classList.add("hidden");
+      document.getElementById("coverView").classList.remove("hidden");
+    }
+    function openBook(idx = 0) {
+      document.getElementById("coverView").classList.add("hidden");
+      document.getElementById("bookView").classList.remove("hidden");
+      renderPage(idx);
+    }
+    function stepPage(d) {
+      const n = curPage + d;
+      if (n >= 0 && n < PAGES.length) renderPage(n);
+    }
+    function toggleTheme() { document.body.classList.toggle("theme-cream"); }
+    function setAllAccordions(open) {
+      document.querySelectorAll("#pageBody details.acc").forEach(d => { d.open = open; });
+    }
+
+    function evSlot(key, label, collapsible = true) {
+      const list = EVIDENCE[key] || [];
+      const cards = list.length
+        ? list.map((x, i) => `<div class="ev-card"><img src="${x.src}" alt="${x.name}" onclick="openLightbox('${key}', ${i})" title="Nhấn để xem ảnh lớn" /><div class="ev-meta"><div class="ev-name" title="${x.name}">${x.name}</div></div></div>`).join("")
+        : `<div style="font-size:11.5px;color:var(--muted);">Chưa có ảnh minh chứng cho mục này.</div>`;
+      if (!collapsible) {
+        return `
+          <div class="ev-box">
+            <div class="ev-head">
+              <span>${label}</span>
+              <span class="ev-badge-count">${list.length} ảnh</span>
+            </div>
+            <div class="ev-grid">${cards}</div>
+          </div>
+        `;
+      }
+      return `
+        <details class="acc" style="margin-top:8px;margin-bottom:0;">
+          <summary>Ảnh minh chứng - ${label} <span class="ev-badge-count">${list.length} ảnh</span></summary>
+          <div class="ev-box" style="margin-top:6px;">
+            <div class="ev-grid">${cards}</div>
+          </div>
+        </details>
+      `;
+    }
+
+    function onEvUpload(e, key) {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      EVIDENCE[key] = EVIDENCE[key] || [];
+      EVIDENCE_ERR[key] = "";
+
+      Promise.allSettled(files.map(f => compressImageFile(f))).then(results => {
+        let added = 0;
+        results.forEach(res => {
+          if (res.status === "fulfilled") {
+            EVIDENCE[key].push(res.value);
+            added += 1;
+          }
+        });
+        if (added === 0) {
+          EVIDENCE_ERR[key] = "Không tải được tệp này. Hãy thử chọn lại file PNG/JPG.";
+        } else {
+          persistEvidence();
+        }
+        renderPage(curPage);
+      });
+      e.target.value = "";
+    }
+
+    function openLightbox(key, index) {
+      const list = EVIDENCE[key] || [];
+      const item = list[index];
+      if (!item) return;
+      document.getElementById("lightboxTitle").textContent = item.name;
+      document.getElementById("lightboxImg").src = item.src;
+      document.getElementById("lightboxModal").classList.remove("hidden");
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightboxModal").classList.add("hidden");
+      document.getElementById("lightboxImg").src = "";
+    }
+
+    function renderToc() {
+      const nav = document.getElementById("tocNav");
+      if (!nav) return;
+      const intro = PAGES[0];
+      const steps = PAGES.slice(1, 7);
+      const overview = PAGES[7];
+      const outro = PAGES[8];
+
+      nav.innerHTML = `
+        <button type="button" class="toc-item toc-main ${curPage === 0 ? "active" : ""}" onclick="renderPage(0)">
+          <span>${intro.toc}</span>
+        </button>
+        <div class="toc-heading">Bài tập</div>
+        <div class="toc-timeline">
+          <svg class="toc-svg-line" viewBox="0 0 24 240" preserveAspectRatio="none" aria-hidden="true">
+            <polyline points="6,18 18,58 6,98 18,138 6,178 18,218" fill="none" stroke="rgba(126,118,190,0.45)" stroke-width="1.6" stroke-dasharray="4 4" />
+          </svg>
+          ${steps.map((p, idx) => {
+            const pageIdx = idx + 1;
+            const num = String(pageIdx).padStart(2, "0");
+            const dotCls = idx % 2 === 0 ? "odd" : "even";
+            return `
+              <button type="button" class="toc-item toc-step ${pageIdx === curPage ? "active" : ""}" onclick="renderPage(${pageIdx})">
+                <span class="toc-dot ${dotCls}"></span>
+                <span class="toc-num">${num}</span>
+                <span>${p.toc}</span>
+              </button>
+            `;
+          }).join("")}
+        </div>
+        <button type="button" class="toc-item toc-sub ${curPage === 7 ? "active" : ""}" onclick="renderPage(7)">
+          <span>${overview.toc}</span>
+        </button>
+        <button type="button" class="toc-item toc-main ${curPage === 8 ? "active" : ""}" onclick="renderPage(8)" style="margin-top:6px;">
+          <span>${outro.toc}</span>
+        </button>
+      `;
+      const donePill = document.getElementById("donePill");
+      if (donePill) {
+        if (curPage === PAGES.length - 1) donePill.classList.remove("hidden");
+        else donePill.classList.add("hidden");
+      }
+    }
+
+    let confettiParticles = [];
+    let confettiRaf = null;
+    function launchConfetti() {
+      const canvas = document.getElementById("confettiCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ["#ffd166", "#f497b6", "#9b87e8", "#7dd3fc", "#a8e6cf", "#ffb4a2"];
+      confettiParticles = Array.from({ length: 46 }, () => ({
+        x: window.innerWidth * (0.35 + Math.random() * 0.35),
+        y: window.innerHeight * 0.48,
+        vx: (Math.random() - 0.5) * 9,
+        vy: -(5 + Math.random() * 7),
+        w: 10 + Math.random() * 14,
+        h: 5 + Math.random() * 5,
+        rot: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 0.25,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        shape: Math.random() > 0.35 ? "rect" : "dot",
+        alpha: 1
+      }));
+      if (confettiRaf) cancelAnimationFrame(confettiRaf);
+      function tick() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = 0;
+        confettiParticles.forEach(pt => {
+          pt.vy += 0.22;
+          pt.x += pt.vx;
+          pt.y += pt.vy;
+          pt.rot += pt.vRot;
+          pt.alpha -= 0.012;
+          if (pt.alpha <= 0) return;
+          alive++;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, pt.alpha);
+          ctx.translate(pt.x, pt.y);
+          ctx.rotate(pt.rot);
+          ctx.fillStyle = pt.color;
+          if (pt.shape === "rect") {
+            ctx.fillRect(-pt.w / 2, -pt.h / 2, pt.w, pt.h);
+          } else {
+            ctx.beginPath();
+            ctx.arc(0, 0, pt.h * 0.8, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        });
+        if (alive > 0) confettiRaf = requestAnimationFrame(tick);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      tick();
+    }
+
+    function renderPage(idx) {
+      curPage = idx;
+      const p = PAGES[idx];
+      document.getElementById("pageKicker").textContent = p.kicker;
+      document.getElementById("pageTitle").textContent = p.title;
+      document.getElementById("pageStamp").innerHTML = p.stamp.replace(/\n/g, "<br />");
+      document.getElementById("pageIndicator").textContent = `Trang ${idx + 1} / ${PAGES.length}`;
+      document.getElementById("btnPrev").disabled = idx === 0;
+      document.getElementById("btnNext").disabled = idx === PAGES.length - 1;
+      const pct = Math.round(((idx + 1) / PAGES.length) * 100);
+      const fill = document.getElementById("journeyFill");
+      const jText = document.getElementById("journeyText");
+      if (fill) fill.style.width = `${pct}%`;
+      if (jText) jText.textContent = `${idx + 1}/${PAGES.length}`;
+      renderToc();
+      if (idx === 0 || idx === PAGES.length - 1) launchConfetti();
+
+      const body = document.getElementById("pageBody");
+      if (p.id === "p1") {
+        body.innerHTML = `
+          <p style="margin-top:0;color:var(--muted);">Chào mừng bạn đến với Digital Portfolio của tôi. Nội dung được trình bày theo từng thẻ chú giải để dễ đọc và giữ mạch câu chuyện.</p>
+          <div class="card">
+            <h3>Giới thiệu bản thân</h3>
+            <p style="margin:0;font-size:13px;">Tôi là sinh viên ngành <strong>Tâm lý học giáo dục</strong> tại Trường Đại học Ngoại ngữ, Đại học Quốc gia Hà Nội. Là sinh viên theo học lĩnh vực tâm lý và giáo dục, tôi quan tâm đến cách công nghệ số và trí tuệ nhân tạo có thể hỗ trợ việc học tập, nghiên cứu tài liệu cũng như xây dựng các nội dung học thuật trực quan. Ngoài giờ học, tôi thích tìm hiểu về tâm lý học tích cực, thiết kế ấn phẩm học tập và sắp xếp thông tin một cách hệ thống - đây cũng là lý do tôi hứng thú với các công cụ số trong học phần này.</p>
+          </div>
+          <div class="grid-2">
+            <div class="card" style="margin-bottom:0;">
+              <h3>Mục tiêu học tập và định hướng</h3>
+              <ul style="margin:0;padding-left:18px;font-size:13px;display:grid;gap:6px;">
+                <li>Hiểu đúng cách một công cụ AI hoạt động để dùng nó có kiểm soát và có trách nhiệm.</li>
+                <li>Rèn thói quen tổ chức dữ liệu, tra cứu và đánh giá độ tin cậy của thông tin học thuật một cách có hệ thống.</li>
+                <li>Biết đặt ra giới hạn cho bản thân khi dùng AI trong các bài tập và nghiên cứu ngành Tâm lý học giáo dục.</li>
+                <li><strong>Định hướng lâu dài:</strong> dùng thành thạo các công cụ số phục vụ việc học, nghiên cứu và giáo dục, nhưng luôn giữ vai trò người kiểm chứng.</li>
+              </ul>
+            </div>
+            <div class="card" style="margin-bottom:0;">
+              <h3>Mục tiêu của portfolio</h3>
+              <p style="margin:0;font-size:13px;">Portfolio này được lập ra để thể hiện các kỹ năng số tôi đã học qua sáu bài thực hành, lưu trữ sản phẩm cá nhân ở một nơi cố định để dễ truy cập và chia sẻ, và ghi lại quá trình tiến bộ của bản thân.</p>
+            </div>
+          </div>
+        `;
+      } else if (p.id === "p2") {
+        const sObj = STEPS_12[curStep];
+        body.innerHTML = `
+          <div class="card">
+            <h3>Mục tiêu</h3>
+            <p style="margin:0;">Rèn luyện thao tác cơ bản với tệp tin và thư mục trên File Explorer.</p>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <h3>Sản phẩm cuối cùng (Cây thư mục đầy đủ)</h3>
+              <div class="finder-mock">
+                <div class="finder-bar">
+                  <div class="finder-dots"><span></span><span></span><span></span></div>
+                  <div class="finder-path">Documents / Ổ D: hoặc E:</div>
+                </div>
+                <div class="finder-body">
+                  <div class="f-node folder"><div class="f-left"><span>ThucHanh_NguyenMaiChi</span></div><span class="f-badge" style="background:#fff;color:var(--accent);">Thư mục gốc</span></div>
+                  <div class="f-indent-1">
+                    <div class="f-node"><div class="f-left"><span>GhiChuQuanTrong.txt</span></div><span class="f-badge restored">Khôi phục từ Thùng rác</span></div>
+                    <div class="f-node folder"><div class="f-left"><span>TaiLieu</span></div><span class="f-badge" style="background:#fff;color:var(--accent);">Thư mục con</span></div>
+                    <div class="f-indent-2">
+                      <div class="f-node"><div class="f-left"><span>GhiChuQuanTrong.txt</span></div><span class="f-badge copied">Bản sao chép</span></div>
+                      <div class="f-node"><div class="f-left"><span>DiChuyen.txt</span></div><span class="f-badge moved">Đã di chuyển</span></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="finder-foot"><span>3 thư mục/nhánh · 4 tệp kiểm chứng</span><span>Hoàn tất 12/12 bước</span></div>
+              </div>
+              <div class="spotlight-box" style="margin-top:10px;margin-bottom:0;">
+                <strong>Kết luận chung Bài 01:</strong> Quản lý tệp có quy tắc (đặt tên chuẩn, phân tầng thư mục, tách bản sao lưu và kiểm tra Thùng rác trước khi xóa vĩnh viễn) giúp giảm thất lạc dữ liệu trong suốt quá trình học tập.
+              </div>
+            </div>
+            <div class="card">
+              <h3>Các bước thực hành (1-12)</h3>
+              <div class="step-nums">
+                ${STEPS_12.map((_, i) => `<button type="button" class="step-btn ${i === curStep ? "active" : ""}" onclick="curStep=${i};renderPage(1)">${i + 1}</button>`).join("")}
+              </div>
+              <div style="font-size:13px;background:var(--accent-soft);padding:12px 14px;border-radius:14px;">
+                <div style="font-weight:700;color:var(--accent);margin-bottom:4px;">Bước ${curStep + 1}: ${sObj.title}</div>
+                <div style="margin-bottom:6px;">${sObj.desc}</div>
+              </div>
+              ${evSlot(`p2_step_${curStep + 1}`, `Ảnh minh chứng Bước ${curStep + 1}`, false)}
+            </div>
+          </div>
+        `;
+      } else if (p.id === "p3") {
+        const opObj = SEARCH_OPERATORS[activeOperatorIdx];
+        const docNote = DOC_SPOTLIGHTS[activeDocNoteIdx];
+        body.innerHTML = `
+          <div class="card">
+            <h3>1. Giới thiệu</h3>
+            <p style="margin:0 0 8px;font-size:13px;"><strong>Chủ đề:</strong> Tác động của Tâm lý học tích cực đến động lực học tập và sức khỏe tâm trí của sinh viên đại học giai đoạn 2020 - 2025 (Ngày nộp: 24/10/2026).</p>
+            <ul style="margin:0;padding-left:18px;font-size:12.5px;display:grid;gap:3px;">
+              <li><strong>Mục tiêu:</strong> Phân tích tác động của các can thiệp tâm lý học tích cực đến động lực học tập nội tại và cân bằng sức khỏe tâm trí.</li>
+              <li><strong>Phạm vi:</strong> Sinh viên đại học giai đoạn 2020 - 2025.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>2. Quy trình tìm kiếm và thu thập thông tin</h3>
+            <div class="chip-row">
+              ${SEARCH_KEYWORDS.map(k => `<button type="button" class="chip ${activeKeyword === k ? "active" : ""}" onclick="activeKeyword='${k}';renderPage(2)">${k}</button>`).join("")}
+            </div>
+            <div class="chip-row">
+              ${SEARCH_OPERATORS.map((o, i) => `<button type="button" class="chip ${activeOperatorIdx === i ? "active" : ""}" onclick="activeOperatorIdx=${i};renderPage(2)">${o.op}</button>`).join("")}
+            </div>
+            <div style="background:var(--accent-soft);border-radius:12px;padding:10px 12px;font-size:12.5px;">
+              <div><strong>Truy vấn mẫu:</strong> <code>${opObj.ex.replace("mental health well-being undergraduate", activeKeyword)}</code></div>
+              <div style="color:var(--muted);margin-top:3px;">${opObj.note}</div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>3. Danh sách 12 tài liệu thu thập</h3>
+            <div class="note-strip">
+              ${DOC_SPOTLIGHTS.map((d, i) => `<button type="button" class="note-pill ${activeDocNoteIdx === i ? "active" : ""}" onclick="activeDocNoteIdx=${i};renderPage(2)">${d.label}</button>`).join("")}
+            </div>
+            <div class="spotlight-box"><strong>Chú giải nguồn:</strong> ${docNote.text}</div>
+            <div class="table-wrap" style="margin-bottom:0;">
+              <table>
+                <thead><tr><th>STT</th><th>Tác giả / Nguồn</th><th>Năm</th><th>Tên tài liệu</th><th>Loại nguồn</th></tr></thead>
+                <tbody>
+                  ${SOURCES_12.map(s => `<tr><td>${s.stt}</td><td>${s.ref.split(" (")[0]}</td><td>${s.ref.match(/\((\d{4})\)/)?.[1] || ""}</td><td>${s.ref.replace(/^[^(]+\(\d{4}\)\s*/, "")}</td><td>${s.type}</td></tr>`).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <h3>4. Đánh giá độ tin cậy của nguồn</h3>
+            ${SOURCES_12.map(s => `
+              <details class="acc">
+                <summary>${s.stt}. ${s.ref} <span class="ev-badge-count">${s.type} · ${s.rel}</span></summary>
+                <p style="margin:0 0 4px;font-size:12.5px;"><strong>Ưu điểm nổi bật:</strong> ${s.pro}</p>
+                <p style="margin:0;font-size:12.5px;"><strong>Hạn chế / Thách thức:</strong> ${s.con}</p>
+              </details>
+            `).join("")}
+          </div>
+          <div class="card" style="border-left:4px solid var(--accent);">
+            <h3>5. Kết luận</h3>
+            <p style="margin:0;font-size:13px;">Can thiệp Tâm lý học tích cực giúp cải thiện động lực học tập nội tại và giảm kiệt sức, lo âu ở sinh viên đại học, nhưng cần kết hợp sàng lọc nguồn phản biện và thích ứng bối cảnh văn hóa Việt Nam.</p>
+          </div>
+          <details class="acc">
+            <summary>6. Danh mục tài liệu tham khảo (Harvard Style)</summary>
+            <ul style="margin:0;padding-left:18px;font-size:12px;display:grid;gap:4px;">
+              ${SOURCES_12.map(s => `<li>${s.ref}</li>`).join("")}
+            </ul>
+          </details>
+        `;
+      } else if (p.id === "p4") {
+        body.innerHTML = `
+          <div class="card">
+            <h3>I. Mục tiêu và lựa chọn tác vụ</h3>
+            <p style="margin:0 0 8px;font-size:13px;">Phát triển kỹ năng thiết kế prompt hiệu quả để khai thác LLM trong học tập, sử dụng nguồn đầu vào <strong>“Chương 2: Tư duy phản biện với khoa học tâm lý”</strong> và thử nghiệm 9 prompt trên <strong>ChatGPT</strong>.</p>
+            <div class="table-wrap" style="margin-bottom:0;">
+              <table>
+                <thead><tr><th>Tác vụ</th><th>Mục tiêu và yêu cầu</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Tóm tắt tài liệu</strong></td><td>Hệ thống hóa kiến thức, giữ nội dung trọng tâm và tránh bổ sung thông tin ngoài nguồn.</td></tr>
+                  <tr><td><strong>Giải thích khái niệm</strong></td><td>Hiểu khái niệm, đặc điểm, mối liên hệ và biết vận dụng qua ví dụ.</td></tr>
+                  <tr><td><strong>Tạo câu hỏi ôn tập</strong></td><td>Củng cố kiến thức bằng câu hỏi nhiều mức độ, có đáp án và giải thích.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>II - III. Xây dựng phiên bản, thử nghiệm &amp; minh chứng từng câu lệnh</h3>
+            <p style="margin:0 0 10px;font-size:12.5px;color:var(--muted);">Nhấn vào từng tác vụ để xem bảng so sánh kết quả 3 mức (Cơ bản - Cải tiến - Nâng cao), sau đó mở từng câu lệnh (prompt) để gắn ảnh minh chứng ngay bên dưới.</p>
+            ${PROMPT_TASKS.map(task => `
+              <details class="acc" open>
+                <summary>${task.title} <span class="ev-badge-count">3 mức prompt</span></summary>
+                <p style="margin:0 0 8px;font-size:12.5px;"><strong>Mục tiêu:</strong> ${task.goal}</p>
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th style="width:110px;">Phiên bản</th><th>Kết quả và hạn chế</th></tr></thead>
+                    <tbody>
+                      ${task.rows.map(r => `<tr><td><strong>${r.level}</strong></td><td>${r.outcome}</td></tr>`).join("")}
+                    </tbody>
+                  </table>
+                </div>
+                ${task.prompts.map(pr => `
+                  <details class="acc">
+                    <summary>Câu lệnh - ${pr.level} <span class="ev-badge-count">${(EVIDENCE[pr.key] || []).length} ảnh</span></summary>
+                    <div class="prompt-quote"><strong>Nội dung prompt:</strong> ${pr.text}</div>
+                    ${evSlot(pr.key, `Minh chứng ${task.title} (${pr.level})`, false)}
+                  </details>
+                `).join("")}
+              </details>
+            `).join("")}
+          </div>
+
+          <div class="grid-2">
+            <div class="card" style="margin-bottom:0;">
+              <h3>IV. Phân tích hiệu quả các phiên bản</h3>
+              <ul style="margin:0;padding-left:18px;font-size:12.5px;display:grid;gap:6px;">
+                <li><strong>Cơ bản:</strong> Thiếu định hướng, AI tự quyết định nội dung và hình thức.</li>
+                <li><strong>Cải tiến:</strong> Kiểm soát tốt hơn nhờ giới hạn nội dung, số lượng, hình thức và nguồn.</li>
+                <li><strong>Nâng cao:</strong> Tổ chức đầu ra tốt qua vai trò, chia bước và ví dụ, nhưng vẫn cần đối chiếu nguồn.</li>
+              </ul>
+            </div>
+            <div class="card" style="margin-bottom:0;">
+              <h3>V. Nguyên tắc viết prompt &amp; VI. Kết luận</h3>
+              <p style="margin:0 0 6px;font-size:12.5px;">5 nguyên tắc: (1) Xác định mục tiêu; (2) Bối cảnh &amp; nguồn; (3) Cách thực hiện &amp; đầu ra; (4) Kỹ thuật phù hợp; (5) Kiểm tra kết quả.</p>
+              <p style="margin:0;font-size:12.5px;"><strong>Kết luận:</strong> Prompt cụ thể giúp tăng chất lượng cấu trúc, nhưng người học vẫn phải kiểm chứng và dùng AI có trách nhiệm.</p>
+            </div>
+          </div>
+        `;
+      } else if (p.id === "p5") {
+        body.innerHTML = `
+          <div class="card">
+            <h3>Mục tiêu bài thực hành</h3>
+            <p style="margin:0;font-size:13px;">Rà soát dấu chân số hiện tại trên mạng xã hội và công cụ tìm kiếm, xây dựng hồ sơ học thuật chuyên nghiệp trên <strong>Google Sites</strong> cho ngành Tâm lý học giáo dục, đồng thời thiết lập quy trình quản lý quyền riêng tư và tương tác học thuật bền vững.</p>
+          </div>
+
+          <details class="acc" open>
+            <summary>I. Đánh giá hiện trạng hiện diện trực tuyến cá nhân</summary>
+            <ul style="margin:0 0 8px;padding-left:18px;font-size:12.5px;display:grid;gap:5px;">
+              <li><strong>Mạng xã hội hiện có:</strong> Tách bạch giữa tài khoản đời sống cá nhân (chế độ riêng tư cao, giới hạn người xem album/bài đăng cũ) và kênh học thuật - nghề nghiệp.</li>
+              <li><strong>Kết quả tìm kiếm Google Search:</strong> Rà soát theo tên và thông tin học phần; chưa xuất hiện thông tin nhạy cảm hoặc ảnh hưởng tiêu cực đến hồ sơ sinh viên.</li>
+              <li><strong>Rủi ro &amp; điểm cần cải thiện:</strong> Thiếu một điểm neo thông tin thống nhất (portfolio/website) để giảng viên, đồng môn hoặc đơn vị thực tập tham chiếu nhanh.</li>
+            </ul>
+            ${evSlot("p5_audit", "Minh chứng rà soát mạng xã hội & kết quả Google Search")}
+          </details>
+
+          <details class="acc" open>
+            <summary>II. Kế hoạch xây dựng, cấu trúc Google Sites &amp; 3 bài viết</summary>
+            <div class="table-wrap" style="margin-bottom:8px;">
+              <table>
+                <thead><tr><th>Mục</th><th>Nội dung triển khai</th><th>Vai trò trong hồ sơ</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Trang chủ</strong></td><td>Giới thiệu chuyên ngành Tâm lý học giáo dục (ULIS - ĐHQGHN), định hướng học tập và liên kết điều hướng.</td><td>Tạo ấn tượng học thuật rõ ràng, gọn gàng.</td></tr>
+                  <tr><td><strong>Bài viết 1</strong></td><td><em>Bắt đầu hành trình với Tâm lý học giáo dục</em> - lý do chọn ngành, kỳ vọng và mối liên hệ với công nghệ số.</td><td>Định vị bản sắc ngành học.</td></tr>
+                  <tr><td><strong>Bài viết 2</strong></td><td><em>Cảm xúc có ảnh hưởng như thế nào đến quá trình học tập?</em> - tổng hợp khái niệm cảm xúc, chú ý và tự điều chỉnh.</td><td>Thể hiện năng lực đọc hiểu chuyên môn.</td></tr>
+                  <tr><td><strong>Bài viết 3</strong></td><td><em>Công nghệ số và trí tuệ nhân tạo: Những công cụ hỗ trợ học tập</em> - nguyên tắc dùng AI có trách nhiệm.</td><td>Gắn kết chuyên môn với học phần VNU1001.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            ${evSlot("p5_sites", "Hình ảnh website Google Sites & 3 bài viết")}
+          </details>
+
+          <details class="acc" open>
+            <summary>III. Đánh giá hiệu quả, kết nối chuyên môn &amp; quy trình bảo mật</summary>
+            <ul style="margin:0 0 8px;padding-left:18px;font-size:12.5px;display:grid;gap:5px;">
+              <li><strong>Kết quả kết nối:</strong> Đạt <strong>57 kết nối cùng ngành</strong> (vượt chỉ tiêu ban đầu 10 kết nối), ưu tiên trao đổi tài liệu, hội thảo và kinh nghiệm học tập.</li>
+              <li><strong>Quy trình quản lý định kỳ:</strong> Kiểm tra cài đặt quyền riêng tư mỗi học kỳ, xóa/ẩn nội dung lỗi thời, bật xác thực hai lớp cho email trường và tài khoản chỉnh sửa site.</li>
+              <li><strong>Thách thức gặp phải:</strong> Duy trì nhịp đăng bài đều đặn giữa lịch học chuyên ngành và đảm bảo mọi trích dẫn trên site đều có nguồn đối chiếu.</li>
+            </ul>
+          </details>
+
+          <div class="card" style="border-left:4px solid var(--accent);margin-bottom:0;">
+            <h3>IV. Kết luận</h3>
+            <p style="margin:0;font-size:13px;">Hiện diện trực tuyến hiệu quả không nằm ở số lượng nền tảng mà ở tính nhất quán, khả năng kiểm soát quyền riêng tư và giá trị học thuật của từng bài viết được công bố.</p>
+          </div>
+        `;
+      } else if (p.id === "p6") {
+        body.innerHTML = `
+          <div class="card">
+            <h3>I. Mục tiêu và ý tưởng sản phẩm</h3>
+            <p style="margin:0;font-size:13px;">Xây dựng bộ sản phẩm truyền thông khoa học chủ đề <strong>“Machine Learning là gì?”</strong> gồm <strong>Infographic</strong> và <strong>Video 1 phút</strong> theo hướng dễ hiểu cho sinh viên năm nhất, gắn với tư duy phản biện của ngành Tâm lý học giáo dục.</p>
+          </div>
+
+          <div class="card">
+            <h3>II. Phân công đóng góp và kiểm soát chất lượng</h3>
+            <p style="margin:0 0 8px;font-size:13px;">Tỷ lệ đóng góp cá nhân ước tính <strong>&gt;50%</strong> (lên ý tưởng, biên tập kịch bản, kiểm chứng thuật ngữ, dựng bố cục và duyệt bản cuối).</p>
+            <div class="table-wrap" style="margin-bottom:0;">
+              <table>
+                <thead><tr><th>Hạng mục</th><th>Định dạng / Yêu cầu</th><th>Vai trò của AI</th><th>Kiểm chứng của sinh viên</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Infographic</strong></td><td>3 khối: Khái niệm - Cách học - Ứng dụng</td><td>Gợi ý bản nháp &amp; minh họa</td><td>Chuẩn hóa thuật ngữ, tránh ví dụ sai bản chất</td></tr>
+                  <tr><td><strong>Video 60 giây</strong></td><td>Lời dẫn súc tích, nhịp chuyển cảnh rõ</td><td>Nháp lời thoại &amp; gợi ý nhịp</td><td>Rà soát tính chính xác khoa học &amp; âm lượng</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>III. Quy trình thử nghiệm 5 công cụ AI tạo sinh &amp; minh chứng từng công cụ</h3>
+            ${[
+              ["p6_chatgpt", "1. ChatGPT - Viết & tinh chỉnh kịch bản video", "Soạn kịch bản 60 giây giải thích Machine Learning, rút ngắn câu dài, giữ nhịp mở - thân - kết rõ ràng.", "Loại bỏ phép ẩn dụ gây hiểu lầm rằng máy có 'ý thức' như con người."],
+              ["p6_gemini", "2. Google Gemini - Cấu trúc nội dung infographic ngắn", "Chia nội dung thành 3 phần ngắn gọn, chuyển thuật ngữ kỹ thuật sang ngôn ngữ gần gũi.", "Đối chiếu lại định nghĩa huấn luyện mô hình với tài liệu học phần."],
+              ["p6_claude", "3. Claude - Rà soát & đối chiếu diễn đạt", "Kiểm tra độ mạch lạc, phát hiện chỗ trùng lặp và đề xuất cách diễn đạt cô đọng hơn.", "Giữ nguyên sắc thái học thuật vừa phải, không thêm số liệu chưa kiểm chứng."],
+              ["p6_dalle", "4. DALL-E - Tạo hình minh họa chính", "Sinh ảnh minh họa phong cách flat pastel cho infographic, tinh chỉnh độ tương phản để dễ đọc chữ.", "Kiểm tra chi tiết thừa/biến dạng trên ảnh trước khi đưa vào bố cục."],
+              ["p6_canva", "5. Canva AI - Dựng Infographic & Video (>50% cá nhân)", "Hỗ trợ căn chỉnh nhanh một số thành phần phụ; bố cục tổng thể, bảng màu xanh - trắng - vàng, voice-over và nhịp nhạc do sinh viên trực tiếp hoàn thiện.", "Kiểm tra bản xuất cuối (chữ, cỡ chữ, thời lượng 60s, khả năng đọc trên màn hình nhỏ)."]
+            ].map(([k, title, desc, verify]) => `
+              <details class="acc">
+                <summary>${title} <span class="ev-badge-count">${(EVIDENCE[k] || []).length} ảnh</span></summary>
+                <p style="margin:0 0 4px;font-size:12.5px;"><strong>Vai trò &amp; thao tác:</strong> ${desc}</p>
+                <p style="margin:0 0 6px;font-size:12.5px;"><strong>Bước kiểm chứng:</strong> ${verify}</p>
+                ${evSlot(k, `Minh chứng ${title}`, false)}
+              </details>
+            `).join("")}
+          </div>
+
+          <div class="card">
+            <h3>IV. So sánh &amp; bài học rút ra</h3>
+            <p style="margin:0;font-size:13px;">Không có một công cụ AI đơn lẻ nào tối ưu cho mọi khâu: LLM mạnh về nháp/cấu trúc, công cụ ảnh mạnh về minh họa ban đầu, còn trình biên tập thủ công quyết định chất lượng thẩm mỹ và tính nhất quán.</p>
+          </div>
+
+          <div class="card" style="border-left:4px solid var(--accent);margin-bottom:0;">
+            <h3>V. Kết luận</h3>
+            <p style="margin:0;font-size:13px;">AI tạo sinh giúp rút ngắn thời gian chuẩn bị nguyên liệu đa phương tiện, nhưng giá trị giáo dục của sản phẩm nằm ở khâu biên tập, kiểm chứng và chịu trách nhiệm của người học.</p>
+          </div>
+        `;
+      } else if (p.id === "p7") {
+        const ethNote = ETHICS_SPOTLIGHTS[activeEthicsNoteIdx];
+        body.innerHTML = `
+          <div class="card">
+            <h3>I. Nghiên cứu và phân tích chính sách về AI</h3>
+            <p style="margin:0 0 10px;font-size:13px;">Tính đến năm 2026, hệ thống khung pháp lý và quy định cho việc dùng AI trong giáo dục đại học đã hình thành ở ba cấp có liên quan trực tiếp đến sinh viên ULIS: cấp quốc gia, cấp ĐHQGHN và cấp trường.</p>
+
+            <div style="font-size:12.5px;font-weight:700;color:var(--accent);margin-bottom:6px;">1. Khung pháp lý cấp quốc gia</div>
+            <details class="acc">
+              <summary>Thông tư 49/2026/TT-BGDĐT <span class="ev-badge-count">Nhấn để mở</span></summary>
+              <p style="margin:0;font-size:12.5px;">Hiệu lực 15/8/2026, là lần đầu tiên Bộ GD&amp;ĐT quy định trực tiếp về ứng dụng AI trong đào tạo, nghiên cứu. Điểm cốt lõi: AI phải hỗ trợ chứ không thay thế vai trò giảng viên; việc dùng AI phải minh bạch, có thể giải trình; mỗi trường bắt buộc ban hành bộ quy tắc ứng xử AI và quy định liêm chính học thuật nội bộ. Dùng AI để gian lận, đạo văn, làm sai lệch dữ liệu, hay không khai báo khi được yêu cầu đều bị coi là vi phạm.</p>
+            </details>
+            <details class="acc">
+              <summary>Luật Trí tuệ nhân tạo số 134/2025/QH15 <span class="ev-badge-count">Nhấn để mở</span></summary>
+              <p style="margin:0;font-size:12.5px;">Đặt nền tảng pháp lý về phân loại mức độ rủi ro, trách nhiệm giải trình, bảo vệ dữ liệu và nguyên tắc giám sát của con người đối với các hệ thống AI trong đời sống và giáo dục.</p>
+            </details>
+            <details class="acc">
+              <summary>Thông tư 02/2025/TT-BGDĐT <span class="ev-badge-count">Nhấn để mở</span></summary>
+              <p style="margin:0;font-size:12.5px;">Quy định chuẩn chương trình đào tạo và yêu cầu chuyển đổi số, nhấn mạnh năng lực số, đánh giá trung thực kết quả học tập và bảo đảm chất lượng học liệu số.</p>
+            </details>
+            <details class="acc">
+              <summary>Công văn 2250/BGDĐT-GDPT <span class="ev-badge-count">Nhấn để mở</span></summary>
+              <p style="margin:0 0 10px;font-size:12.5px;">Định hướng triển khai giáo dục AI an toàn, có đạo đức và phù hợp lứa tuổi, là cơ sở tham chiếu cho sinh viên ngành Tâm lý học giáo dục khi thiết kế hoạt động hỗ trợ người học.</p>
+            </details>
+
+            <div style="font-size:12.5px;font-weight:700;color:var(--accent);margin:8px 0 4px;">2. Cấp cơ sở: ULIS trong hệ thống ĐHQGHN &amp; Quyết định 3354/QĐ-ĐHNN</div>
+            <p style="margin:0;font-size:12.5px;">ULIS là trường thành viên của ĐHQGHN nên chịu điều chỉnh trực tiếp bởi khung ĐHQGHN. Theo Quyết định 3499/QĐ-ĐHQGHN, sinh viên khóa tuyển sinh 2025 (bao gồm ULIS) học học phần “Nhập môn công nghệ số và ứng dụng AI” (mã VNU1001). Tại cấp trường, <strong>Quyết định 3354/QĐ-ĐHNN</strong> nhấn mạnh liêm chính học thuật trong đào tạo và nghiên cứu: sử dụng nội dung do AI tạo ra mà không khai báo hoặc kiểm chứng nguồn gốc là vi phạm quy chế.</p>
+          </div>
+
+          <div class="card">
+            <h3>II. Nghiên cứu chính sách &amp; số liệu khảo sát</h3>
+            <div class="grid-4" style="margin-bottom:10px;">
+              <div class="kpi"><div class="num">77,6%</div><div class="lbl">Giảng viên ĐHQGHN dùng AI</div></div>
+              <div class="kpi"><div class="num">16,5%</div><div class="lbl">Dùng thường xuyên</div></div>
+              <div class="kpi"><div class="num">27,1%</div><div class="lbl">Dùng khá thường xuyên</div></div>
+              <div class="kpi"><div class="num">24,4%</div><div class="lbl">Tự tin kiểm soát</div></div>
+            </div>
+            <div class="note-strip">
+              ${ETHICS_SPOTLIGHTS.map((e, i) => `<button type="button" class="note-pill ${activeEthicsNoteIdx === i ? "active" : ""}" onclick="activeEthicsNoteIdx=${i};renderPage(6)">${e.label}</button>`).join("")}
+            </div>
+            <div class="spotlight-box"><strong>Giải thích chính sách:</strong> ${ethNote.text}</div>
+          </div>
+
+          <div class="card">
+            <h3>III. Nhật ký prompt &amp; quy trình ghi nhận</h3>
+            <p style="margin:0;font-size:13px;">Lưu lại mục đích sử dụng, công cụ, câu lệnh chính, phiên bản đầu ra và ghi chú chỉnh sửa để có thể giải trình khi cần.</p>
+          </div>
+
+          <div class="card">
+            <h3>IV. Tuyên bố công khai AI &amp; kiểm chứng nguồn</h3>
+            <p style="margin:0;font-size:13px;">Nêu rõ phần nào được AI hỗ trợ (gợi ý dàn ý, rà soát ngữ pháp, tạo hình nháp) và phần nào do sinh viên tự nghiên cứu, viết và kiểm chứng. Không chấp nhận trích dẫn hoặc số liệu do AI tự sinh nếu chưa mở được tài liệu gốc hoặc văn bản có hiệu lực.</p>
+          </div>
+
+          <div class="card">
+            <h3>V. 7 nguyên tắc sử dụng AI có trách nhiệm của cá nhân</h3>
+            <ol style="margin:0;padding-left:18px;font-size:12.5px;display:grid;gap:4px;">
+              <li>Con người chịu trách nhiệm cuối cùng về mọi nội dung nộp.</li>
+              <li>Minh bạch khai báo mức độ và mục đích dùng AI.</li>
+              <li>Kiểm chứng mọi số liệu, tên tác giả, DOI và quy định trước khi trích dẫn.</li>
+              <li>Không tải dữ liệu cá nhân, khảo sát chưa ẩn danh hoặc tài liệu mật lên công cụ công khai.</li>
+              <li>Dùng AI để học sâu hơn, không thay thế tư duy phản biện và kỹ năng viết gốc.</li>
+              <li>Tôn trọng bản quyền hình ảnh, âm thanh và sản phẩm trí tuệ.</li>
+              <li>Cập nhật quy định của ĐHQGHN/ULIS theo từng năm học.</li>
+            </ol>
+          </div>
+
+          <div class="card" style="margin-bottom:0;">
+            <h3>VI. Phụ lục Infographic &amp; Tài liệu tham khảo</h3>
+            ${evSlot("p7_infographic", "Phụ lục: Hình 1. Infographic nguyên tắc sử dụng AI có trách nhiệm")}
+          </div>
+        `;
+      } else if (p.id === "p8") {
+        const tools = [
+          "Windows File Explorer", "Notepad / TextEdit", "Google Scholar", "Scopus", "VNU-LIC",
+          "ChatGPT", "Claude", "Google Gemini", "DALL-E", "Canva AI", "Google Sites", "Google Drive"
+        ];
+        body.innerHTML = `
+          <p style="margin-top:0;color:var(--muted);">Sáu bài thực hành đã giúp tôi hình thành hai nhóm năng lực chính: năng lực số thao tác và tư duy kiểm chứng học thuật.</p>
+          <div class="grid-4" style="margin-bottom:14px;">
+            <div class="kpi"><div class="num">6</div><div class="lbl">Bài thực hành</div></div>
+            <div class="kpi"><div class="num">12</div><div class="lbl">Công cụ số &amp; AI</div></div>
+            <div class="kpi"><div class="num">12</div><div class="lbl">Nguồn học thuật</div></div>
+            <div class="kpi"><div class="num">9</div><div class="lbl">Prompt thử nghiệm</div></div>
+          </div>
+          <div class="grid-2">
+            <div class="card" style="margin-bottom:0;">
+              <h3>Năng lực số</h3>
+              <div class="radar-wrap">
+                <svg class="radar-svg" viewBox="0 0 320 260" role="img" aria-label="Biểu đồ radar 6 năng lực số">
+                  <g fill="none" stroke="rgba(108,86,179,0.22)" stroke-width="1">
+                    <polygon points="160,54 226,92 226,168 160,206 94,168 94,92" />
+                    <polygon points="160,79 204,105 204,155 160,181 116,155 116,105" />
+                    <polygon points="160,104 182,117 182,143 160,156 138,143 138,117" />
+                  </g>
+                  <g stroke="rgba(108,86,179,0.18)" stroke-width="1">
+                    <line x1="160" y1="130" x2="160" y2="54" />
+                    <line x1="160" y1="130" x2="226" y2="92" />
+                    <line x1="160" y1="130" x2="226" y2="168" />
+                    <line x1="160" y1="130" x2="160" y2="206" />
+                    <line x1="160" y1="130" x2="94" y2="168" />
+                    <line x1="160" y1="130" x2="94" y2="92" />
+                  </g>
+                  <polygon points="160,58 221,95 215,162 160,199 102,164 100,95" fill="rgba(108,86,179,0.24)" stroke="var(--accent)" stroke-width="2" />
+                  <text x="160" y="38" text-anchor="middle" class="radar-label">Quản lý dữ liệu</text>
+                  <text x="234" y="88" text-anchor="start" class="radar-label">Tìm kiếm &amp; chọn lọc</text>
+                  <text x="234" y="176" text-anchor="start" class="radar-label">Prompt engineering</text>
+                  <text x="160" y="226" text-anchor="middle" class="radar-label">Hiện diện trực tuyến</text>
+                  <text x="86" y="176" text-anchor="end" class="radar-label">AI tạo sinh</text>
+                  <text x="86" y="88" text-anchor="end" class="radar-label">Liêm chính học thuật</text>
+                </svg>
+              </div>
+            </div>
+            <div class="card" style="margin-bottom:0;">
+              <h3>Năng lực học thuật và tư duy</h3>
+              <div class="bar-row"><div class="bar-top"><span>Tư duy phản biện</span><span>90%</span></div><div class="bar-track"><div class="bar-fill" style="width:90%"></div></div></div>
+              <div class="bar-row"><div class="bar-top"><span>Biên tập và kiểm chứng thông tin</span><span>93%</span></div><div class="bar-track"><div class="bar-fill" style="width:93%;background:linear-gradient(90deg,#cf5e91,#f497b6);"></div></div></div>
+              <div class="bar-row"><div class="bar-top"><span>Liêm chính học thuật</span><span>96%</span></div><div class="bar-track"><div class="bar-fill" style="width:96%;background:linear-gradient(90deg,#1f7a6a,#57c5b6);"></div></div></div>
+              <div class="bar-row" style="margin-bottom:0;"><div class="bar-top"><span>Trình bày và tổ chức nội dung</span><span>92%</span></div><div class="bar-track"><div class="bar-fill" style="width:92%;background:linear-gradient(90deg,#3b82f6,#7dd3fc);"></div></div></div>
+            </div>
+          </div>
+          <div class="card" style="margin-top:14px;margin-bottom:0;">
+            <h3>Công cụ đã sử dụng</h3>
+            <div class="tool-tags">
+              ${tools.map(t => `<span class="tool-tag">${t}</span>`).join("")}
+            </div>
+          </div>
+        `;
+      } else {
+        body.innerHTML = `
+          <p style="margin-top:0;color:var(--muted);">Khép lại sáu bài thực hành, điều tôi nhận ra rõ nhất là năng lực số không chỉ là biết mở một công cụ, mà là biết tổ chức công việc và giữ được sự chủ động phía sau mỗi thao tác.</p>
+          <div class="card">
+            <h3>Trải nghiệm và cảm nhận</h3>
+            <p style="margin:0;font-size:13px;">Mỗi bài tập rèn cho tôi một lớp kỹ năng khác nhau: bài 1 tạo thói quen sắp xếp tệp gọn gàng; bài 2 dạy tôi sàng lọc và đánh giá nguồn thay vì tin ngay kết quả đầu tiên; bài 3 cho thấy cách đặt prompt rõ ràng thay đổi hẳn cấu trúc đầu ra; bài 4 giúp xây dựng hiện diện trực tuyến có trách nhiệm; bài 5 đặt tôi vào vai người biên tập cho sản phẩm đa phương tiện; và bài 6 buộc tôi suy nghĩ nghiêm túc về ranh giới đạo đức khi dùng AI.</p>
+          </div>
+          <div class="card">
+            <h3>Kiến thức và kỹ năng quan trọng nhất</h3>
+            <p style="margin:0;font-size:13px;">Nếu chọn một điều quan trọng nhất, đó là tư duy “con người làm chủ”: AI có thể tạo nguyên liệu nhanh, nhưng việc kiểm chứng, biên tập, bảo vệ dữ liệu và chịu trách nhiệm cuối cùng vẫn thuộc về người học. Với sinh viên ngành Tâm lý học giáo dục, đây cũng là ranh giới giúp dùng AI để học sâu hơn mà không đánh mất năng lực phản biện.</p>
+          </div>
+          <div class="card">
+            <h3>Điểm tâm đắc và thách thức</h3>
+            <p style="margin:0;font-size:13px;">Điều tôi tâm đắc nhất là quá trình đối chiếu trực tiếp giữa đầu ra nháp của AI với tài liệu gốc và quy định liêm chính học thuật của ĐHQGHN/ULIS. Thách thức lớn nhất là giữ được cân bằng: dùng AI đủ để tăng hiệu quả trình bày, nhưng không quá đà đến mức phụ thuộc.</p>
+          </div>
+          <div class="card" style="margin-bottom:0;">
+            <h3>Lời khai báo sử dụng AI cho portfolio này</h3>
+            <p style="margin:0 0 8px;font-size:13px;">Trong quá trình xây dựng Digital Portfolio này, tôi có sử dụng công cụ AI để hỗ trợ dựng phần giao diện và gợi ý một số phương án bố cục. Toàn bộ nội dung học thuật của sáu bài thực hành, ý tưởng, số liệu, sản phẩm và các quyết định về nội dung đều do tôi tự thực hiện và kiểm chứng; AI không tạo ra nội dung chuyên môn thay tôi.</p>
+            <div class="bar-row" style="margin-bottom:6px;">
+              <div class="bar-top"><span>Mức độ đóng góp của sinh viên</span><span>&gt;75%</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:76%;background:linear-gradient(90deg,#1f7a6a,#45b39d);"></div></div>
+            </div>
+            <div style="font-size:12px;color:var(--muted);">Ngày hoàn thiện: 2026 · Cam kết tiếp tục cập nhật quy định liêm chính học thuật trong các học kỳ tiếp theo.</div>
+          </div>
+        `;
+      }
+    }
+
+    let rawAvatarUrl = "";
+    let cropScale = 1.15;
+    let cropX = 0, cropY = 0;
+    let dragging = false, dragStartX = 0, dragStartY = 0;
+
+    document.getElementById("avatarInput").addEventListener("change", e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        rawAvatarUrl = ev.target.result;
+        setAvatarDisplay(rawAvatarUrl, 1, 0, 0);
+        openCropModal();
+      };
+      r.readAsDataURL(file);
+      e.target.value = "";
+    });
+
+    function setAvatarDisplay(src, scale, x, y) {
+      const img = document.getElementById("avatarImg");
+      img.src = src;
+      img.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+      img.classList.remove("hidden");
+      document.getElementById("avatarPh").classList.add("hidden");
+    }
+
+    function openCropModal() {
+      if (!rawAvatarUrl) { document.getElementById("avatarInput").click(); return; }
+      cropScale = 1.15; cropX = 0; cropY = 0;
+      const prev = document.getElementById("cropPreview");
+      prev.src = rawAvatarUrl;
+      prev.style.width = "240px";
+      prev.style.height = "auto";
+      prev.style.transform = `translate(${cropX}px, ${cropY}px) scale(${cropScale})`;
+      document.getElementById("cropScale").value = cropScale;
+      document.getElementById("cropModal").classList.remove("hidden");
+    }
+    function closeCropModal() { document.getElementById("cropModal").classList.add("hidden"); }
+
+    const stage = document.getElementById("cropStage");
+    stage.addEventListener("pointerdown", e => { dragging = true; dragStartX = e.clientX - cropX; dragStartY = e.clientY - cropY; stage.setPointerCapture(e.pointerId); });
+    stage.addEventListener("pointermove", e => { if (!dragging) return; cropX = e.clientX - dragStartX; cropY = e.clientY - dragStartY; document.getElementById("cropPreview").style.transform = `translate(${cropX}px, ${cropY}px) scale(${cropScale})`; });
+    stage.addEventListener("pointerup", () => { dragging = false; });
+    document.getElementById("cropScale").addEventListener("input", e => { cropScale = parseFloat(e.target.value || "1"); document.getElementById("cropPreview").style.transform = `translate(${cropX}px, ${cropY}px) scale(${cropScale})`; });
+
+    function applyCrop() {
+      const prev = document.getElementById("cropPreview");
+      const canvas = document.createElement("canvas");
+      canvas.width = 360;
+      canvas.height = 360;
+      const ctx = canvas.getContext("2d");
+      const ratio = canvas.width / 240;
+      const natW = prev.naturalWidth || 240;
+      const natH = prev.naturalHeight || 240;
+      const drawW = 240 * cropScale;
+      const drawH = (natH / natW) * drawW;
+      ctx.drawImage(prev, cropX * ratio, cropY * ratio, drawW * ratio, drawH * ratio);
+      const out = canvas.toDataURL("image/jpeg", 0.85);
+      savedAvatarDataUrl = out;
+      setAvatarDisplay(out, 1, 0, 0);
+      try { localStorage.setItem(STORAGE_KEY_AV, out); setSaveStatus("Đã tự lưu trình duyệt"); }
+      catch (_) { setSaveStatus("Ảnh chân dung vượt dung lượng lưu tự động", true); }
+      closeCropModal();
+    }
+
+    loadPersistedData();
+  </script>
+</body>
+</html>
